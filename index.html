@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="name" content="اختبار الذكاء">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار الذكاء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" type="button" aria-label="العودة للبداية" id="brandButton">
+        <span class="brand-mark">IQ</span>
+        <span>تحدي الذكاء</span>
+      </button>
+      <div class="header-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="تبديل الوضع الداكن">◐</button>
+        <button class="icon-button" id="musicButton" type="button" aria-label="تشغيل الموسيقى">♫</button>
+        <div class="volume-settings">
+          <button class="icon-button" id="volumeButton" type="button" aria-label="إعدادات الصوت">⚙</button>
+          <div class="volume-panel" id="volumePanel" aria-label="إعدادات الصوت">
+            <div class="volume-heading">
+              <span>مستوى الصوت</span>
+              <strong id="volumeValue">150%</strong>
+            </div>
+            <input id="volumeControl" type="range" min="25" max="150" value="150" step="5" aria-label="مستوى الصوت">
+          </div>
+        </div>
+        <div class="timer" id="timer" aria-live="polite">
+          <span>الوقت</span>
+          <strong id="timerValue">0:00</strong>
+        </div>
+        <div class="score-box" aria-live="polite">
+          <span>النتيجة</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="best-box" aria-live="polite">
+          <span>الأفضل</span>
+          <strong id="bestScore">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="start-card" id="startCard">
+      <div class="start-orb">
+        <span>IQ</span>
+        <i></i>
+      </div>
+      <p class="eyebrow">اختبار ذكاء متنوع</p>
+      <h1>هل أنت مستعد لتحدي ذهنك؟</h1>
+      <p class="start-description">20 سؤالاً عشوائياً من بنك يحتوي على 400 سؤال، مع مؤقت ونتيجة دقيقة.</p>
+      <div class="start-stats">
+        <div><strong>20</strong><span>سؤالاً</span></div>
+        <div><strong>10</strong><span>دقائق</span></div>
+        <div><strong>400</strong><span>سؤال متاح</span></div>
+      </div>
+      <div class="difficulty-picker" aria-label="اختر مستوى الصعوبة">
+        <button class="difficulty-button" type="button" data-difficulty="easy">
+          <span class="difficulty-dot easy"></span>
+          <strong>سهل</strong>
+          <small>أساسيات ومنطق مباشر</small>
+        </button>
+        <button class="difficulty-button active" type="button" data-difficulty="medium">
+          <span class="difficulty-dot medium"></span>
+          <strong>متوسط</strong>
+          <small>أنماط وتحليل متنوع</small>
+        </button>
+        <button class="difficulty-button" type="button" data-difficulty="hard">
+          <span class="difficulty-dot hard"></span>
+          <strong>محترف</strong>
+          <small>تحديات وعامة ودقيقة</small>
+        </button>
+      </div>
+      <div class="start-lower-grid">
+        <div class="leaderboard">
+          <p>متصدرون افتراضيون</p>
+          <div class="leader">
+            <span class="avatar avatar-one">س</span>
+            <strong>سارة</strong>
+            <b>28</b>
+          </div>
+          <div class="leader">
+            <span class="avatar avatar-two">ل</span>
+            <strong>ليث</strong>
+            <b>25</b>
+          </div>
+          <div class="leader">
+            <span class="avatar avatar-three">ن</span>
+            <strong>نور</strong>
+            <b>23</b>
+          </div>
+        </div>
+        <div class="daily-fact">
+          <span>هل تعلم؟</span>
+          <p id="dailyFact">العقل يحتاج إلى النوم لترتيب الذكريات وتقوية التعلم.</p>
+        </div>
+      </div>
+      <button class="start-button" id="startButton" type="button">ابدأ الاختبار <span>←</span></button>
+    </section>
+
+    <section class="quiz-card hidden" id="quizCard">
+      <div class="progress-row">
+        <div>
+          <span class="eyebrow">السؤال</span>
+          <strong id="questionNumber">1 من 20</strong>
+        </div>
+        <div class="progress-track" aria-label="تقدم الاختبار">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="question-wrap">
+        <span class="category" id="category">منطق</span>
+        <h1 id="questionText"></h1>
+      </div>
+
+      <div class="answers" id="answers"></div>
+
+      <footer class="card-footer">
+        <button class="skip-button" id="skipButton" type="button" aria-label="تخطي السؤال">
+          تخطّي <span id="skipCount">3</span>
+        </button>
+        <button class="withdraw-button" id="withdrawButton" type="button" aria-label="الانسحاب من الاختبار">
+          انسحاب
+        </button>
+        <button class="next-button" id="nextButton" type="button" disabled>
+          السؤال التالي
+          <span aria-hidden="true">←</span>
+        </button>
+      </footer>
+    </section>
+
+    <section class="result-card hidden" id="resultCard">
+      <div class="result-icon" id="resultIcon">IQ</div>
+      <p class="eyebrow">اكتمل الاختبار</p>
+      <h1 id="resultTitle">نتيجتك</h1>
+      <div class="result-score"><strong id="finalScore">0</strong><span>نقطة</span></div>
+      <div class="speed-details" id="speedDetails"></div>
+      <p class="result-message" id="resultMessage"></p>
+      <button class="restart-button" id="restartButton" type="button">إعادة الاختبار</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
